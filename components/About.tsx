@@ -189,12 +189,9 @@ export const About: React.FC = () => {
                         key={step.phase}
                         className="p-4 rounded-xl bg-pale-sage border border-line"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="mb-1">
                           <span className="text-xs font-bold text-forest">
                             {language === 'es' ? `Fase ${step.phase}` : `Phase ${step.phase}`}
-                          </span>
-                          <span className="text-[11px] font-semibold text-brick bg-warm-white px-2 py-0.5 rounded border border-line">
-                            {language === 'es' ? step.period_es : step.period_en}
                           </span>
                         </div>
                         <p className="text-sm font-bold text-charcoal mb-1">

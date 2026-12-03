@@ -9,6 +9,7 @@ export interface SiteContent {
   navAbout: string;
   navActivities: string;
   navDirectory: string;
+  navRecords: string;
   navMap: string;
   navContact: string;
   heroEyebrow: string;
@@ -213,6 +214,8 @@ export interface SiteContent {
   viewInstitutionProfile: string;
 }
 
+export const SHOW_PUBLIC_DIRECTORY = false;
+
 export const SITE_CONFIG = {
   contactEmail: 'contacto@redcientificaboliviana.org',
   talkFormUrl: 'https://forms.gle/9yzwQuFtNvyenh7y7',
@@ -229,7 +232,7 @@ export const SITE_CONTENT: Record<'es' | 'en', SiteContent> = {
   es: {
     metaDescription: 'Red Científica Boliviana: una red abierta para conectar a personas interesadas en la ciencia y la investigación relacionadas con Bolivia.',
     skipToContent: 'Saltar al contenido', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', mainNavigation: 'Navegación principal', languageLabel: 'Idioma',
-    navHome: 'Inicio', navAbout: 'La red', navActivities: 'Actividades', navDirectory: 'Directorio', navMap: 'Mapa', navContact: 'Contacto',
+    navHome: 'Inicio', navAbout: 'La red', navActivities: 'Actividades', navDirectory: 'Directorio', navRecords: 'Registros', navMap: 'Mapa', navContact: 'Contacto',
     heroEyebrow: 'Ciencia, colaboración y Bolivia', heroTitle: 'Un mosaico de experiencias para enriquecer la ciencia boliviana.', heroText: 'Conectamos a investigadoras, investigadores, estudiantes e instituciones en Bolivia y en el mundo para colaborar en lo que el país necesita.', joinCta: 'Únete a la red', talkCta: 'Propón una charla',
     aboutEyebrow: 'Quiénes somos', aboutTitle: 'Un punto de encuentro para la investigación.', missionText: 'La Red Científica Boliviana (RCB) es una plataforma de articulación científica que conecta a investigadores bolivianos, dentro y fuera del país, con científicos de instituciones de todo el mundo que investigan sobre Bolivia. Queremos visibilizar el potencial científico de Bolivia a nivel internacional y construir canales de colaboración estables.', objectivesTitle: 'Objetivos', participateTitle: '¿Quiénes pueden participar?', participateText: 'Investigadores, estudiantes de posgrado, profesionales, instituciones y toda persona con interés en la ciencia y la investigación relacionadas con Bolivia.',
     objectives: [
@@ -241,7 +244,7 @@ export const SITE_CONTENT: Record<'es' | 'en', SiteContent> = {
     ],
     activitiesEyebrow: 'Actividades y Seminarios', activitiesTitle: 'Conversaciones que acercan el conocimiento.',
     activities: [{ title: 'Charlas científicas', text: 'Encuentros periódicos para conocer investigaciones, preguntas y perspectivas.' }, { title: 'Seminario mensual', text: 'Cada mes, una persona de la red presenta su investigación en línea y responde preguntas.' }, { title: 'Conexiones para colaborar', text: 'Oportunidades para acercar a personas e instituciones interesadas en investigar sobre Bolivia.' }],
-    activitiesListEyebrow: 'Calendario', activitiesListTitle: 'Próximas actividades confirmadas', noActivitiesTitle: 'Aún no hay actividades publicadas.', noActivitiesText: 'Consulta las próximas actividades confirmadas de la Red Científica Boliviana y participa en nuestros encuentros científicos y formativos.', upcoming: 'Próximas actividades', past: 'Seminarios anteriores', recording: 'Grabación disponible', calendarPrevious: 'Mes anterior', calendarNext: 'Mes siguiente', calendarViewDetails: 'Ver detalles', calendarRegistration: 'Inscripción', calendarPast: 'Actividad pasada', calendarOnline: 'En línea', activityTypes: { seminar: 'Seminario', talk: 'Charla', workshop: 'Taller', meeting: 'Encuentro', other: 'Otra actividad' },
+    activitiesListEyebrow: 'Calendario', activitiesListTitle: 'Próximas actividades confirmadas', noActivitiesTitle: 'Aún no hay actividades publicadas.', noActivitiesText: 'Consulta las próximas actividades confirmadas de la Red Científica Boliviana y participa en nuestros encuentros científicos y formativos.', upcoming: 'Próximas actividades', past: 'Seminarios anteriores', recording: 'Grabación disponible', calendarPrevious: 'Mes anterior', calendarNext: 'Mes siguiente', calendarViewDetails: 'Ver detalles', calendarRegistration: 'Inscripción', calendarPast: 'Actividad pasada', calendarOnline: 'En línea', activityTypes: { seminar: 'Seminario', talk: 'Charla', workshop: 'Taller', meeting: 'Encuentro', panel: '4.º Seminario Mensual · Panel de discusión virtual', other: 'Otra actividad' },
     coordinatorsEyebrow: 'La red', coordinatorsTitle: 'Coordinación y fundadores', coordinatorsText: 'Las personas que impulsan la red, de forma voluntaria, desde Bolivia y desde el exterior.', coordinatorRole: 'Coordinación y fundación',
     joinEyebrow: 'Únete', joinTitle: 'Sé parte de la conversación.', joinText: 'Comparte tu perfil para que el equipo pueda revisarlo de forma privada antes de cualquier publicación.', joinUnavailable: 'El formulario de adhesión estará disponible próximamente.',
     formSpanishNotice: 'Este formulario está disponible actualmente en español. Una versión en inglés estará disponible pronto.', formSpanishLink: 'Abrir formulario en español',
@@ -350,7 +353,7 @@ export const SITE_CONTENT: Record<'es' | 'en', SiteContent> = {
   en: {
     metaDescription: 'Red Científica Boliviana: an open network connecting people interested in science and research related to Bolivia.',
     skipToContent: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', mainNavigation: 'Main navigation', languageLabel: 'Language',
-    navHome: 'Home', navAbout: 'The network', navActivities: 'Activities', navDirectory: 'Directory', navMap: 'Map', navContact: 'Contact',
+    navHome: 'Home', navAbout: 'The network', navActivities: 'Activities', navDirectory: 'Directory', navRecords: 'Records', navMap: 'Map', navContact: 'Contact',
     heroEyebrow: 'Science, collaboration, and Bolivia', heroTitle: 'A mosaic of experiences to enrich Bolivian science.', heroText: 'We connect researchers, students and institutions in Bolivia and around the world to collaborate on what the country needs.', joinCta: 'Join the network', talkCta: 'Propose a talk',
     aboutEyebrow: 'Who we are', aboutTitle: 'A meeting point for research.', missionText: "Red Científica Boliviana (RCB) is a platform for scientific collaboration that connects Bolivian researchers, at home and abroad, with scientists at institutions worldwide who research Bolivia. We want to make Bolivia's scientific potential visible internationally and build lasting channels for collaboration.", objectivesTitle: 'Goals', participateTitle: 'Who can take part?', participateText: 'Researchers, graduate students, professionals, institutions, and anyone interested in science and research related to Bolivia.',
     objectives: [
@@ -362,7 +365,7 @@ export const SITE_CONTENT: Record<'es' | 'en', SiteContent> = {
     ],
     activitiesEyebrow: 'Activities & Seminars', activitiesTitle: 'Conversations that bring knowledge closer.',
     activities: [{ title: 'Scientific talks', text: 'Regular gatherings to explore research, questions, and perspectives.' }, { title: 'Monthly seminar', text: 'Every month, a network member presents their research online and takes questions.' }, { title: 'Connections for collaboration', text: 'Opportunities to bring together people and institutions interested in research on Bolivia.' }],
-    activitiesListEyebrow: 'Calendar', activitiesListTitle: 'Upcoming confirmed activities', noActivitiesTitle: 'No activities have been published yet.', noActivitiesText: 'See the next confirmed Red Científica Boliviana activities and join our scientific and learning events.', upcoming: 'Upcoming activities', past: 'Past seminars', recording: 'Recording available', calendarPrevious: 'Previous month', calendarNext: 'Next month', calendarViewDetails: 'View details', calendarRegistration: 'Registration', calendarPast: 'Past activity', calendarOnline: 'Online', activityTypes: { seminar: 'Seminar', talk: 'Talk', workshop: 'Workshop', meeting: 'Gathering', other: 'Other activity' },
+    activitiesListEyebrow: 'Calendar', activitiesListTitle: 'Upcoming confirmed activities', noActivitiesTitle: 'No activities have been published yet.', noActivitiesText: 'See the next confirmed Red Científica Boliviana activities and join our scientific and learning events.', upcoming: 'Upcoming activities', past: 'Past seminars', recording: 'Recording available', calendarPrevious: 'Previous month', calendarNext: 'Next month', calendarViewDetails: 'View details', calendarRegistration: 'Registration', calendarPast: 'Past activity', calendarOnline: 'Online', activityTypes: { seminar: 'Seminar', talk: 'Talk', workshop: 'Workshop', meeting: 'Gathering', panel: '4th Monthly Seminar · Virtual panel discussion', other: 'Other activity' },
     coordinatorsEyebrow: 'The network', coordinatorsTitle: 'Coordinators and founders', coordinatorsText: 'The people who drive the network, as volunteers, from Bolivia and abroad.', coordinatorRole: 'Coordinator & founder',
     joinEyebrow: 'Join', joinTitle: 'Be part of the conversation.', joinText: 'Share your profile so the team can review it privately before any publication.', joinUnavailable: 'The membership form will be available soon.',
     formSpanishNotice: 'This form is currently available in Spanish. An English version will be available soon.', formSpanishLink: 'Open the Spanish form',
@@ -475,48 +478,64 @@ export interface CoordinatorItem {
   name: string;
   roleKey: string;
   photo: string;
+  objectPosition?: string;
 }
 
 export const COORDINATORS: CoordinatorItem[] = [
-  { id: 'julio-chavez', name: 'Julio Chávez, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Julio_Chavez.jpg' },
-  { id: 'kenji-shoji', name: 'Kenji Shoji, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Kenji_Shoji.jpeg' },
-  { id: 'natalia-machaca', name: 'Natalia Machaca, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Machaca.jpeg' },
-  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg' },
-  { id: 'erna-jungstein', name: 'Erna Jungstein, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Erna_Jungstein.jpeg' },
+  { id: 'julio-chavez', name: 'Julio Chávez, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Julio_Chavez.jpg', objectPosition: 'object-center' },
+  { id: 'kenji-shoji', name: 'Kenji Shoji, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Kenji_Shoji.jpeg', objectPosition: 'object-center' },
+  { id: 'natalia-machaca', name: 'Natalia Machaca, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Machaca.jpeg', objectPosition: 'object-center' },
+  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg', objectPosition: 'object-[56%_center]' },
+  { id: 'erna-jungstein', name: 'Erna Jungstein, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Erna_Jungstein.jpeg', objectPosition: 'object-[50%_22%]' },
+  { id: 'hernan-maldonado', name: 'Hernán Maldonado, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Hernan_Maldonado.jpg', objectPosition: 'object-center' },
 ];
 
 export interface Activity {
   id: string;
   published: boolean;
   date: string;
+  fullDate_es?: string;
+  fullDate_en?: string;
   type: string;
   title_es: string;
   title_en: string;
   description_es: string;
   description_en: string;
+  schedule_es?: string;
+  schedule_en?: string;
+  panelists?: string[];
+  access_es?: string;
+  access_en?: string;
+  flyer?: string;
+  flyerAlt_es?: string;
+  flyerAlt_en?: string;
+  calendar_url?: string;
   registration_url?: string;
   recording_url?: string;
 }
 
 export const ACTIVITIES: Activity[] = [
   {
-    id: 'talk-2026-11-15',
-    published: true,
-    date: '2026-11-15',
-    type: 'meeting',
-    title_es: 'Encuentro de la Red Científica Boliviana',
-    title_en: 'Red Científica Boliviana gathering',
-    description_es: 'De 18:00 a 19:00, hora de Bolivia (UTC−4).',
-    description_en: '6:00–7:00 pm Bolivia time (UTC−4).',
-  },
-  {
     id: 'talk-2026-12-15',
     published: true,
     date: '2026-12-15',
-    type: 'talk',
-    title_es: 'El impacto de la IA en la enseñanza',
-    title_en: 'The impact of AI on teaching',
-    description_es: 'Una charla sobre el impacto de la inteligencia artificial en la enseñanza.',
-    description_en: 'A talk about the impact of artificial intelligence on teaching.',
+    fullDate_es: 'Martes 15 de diciembre de 2026',
+    fullDate_en: 'Tuesday, December 15, 2026',
+    type: 'panel',
+    title_es: 'Educar en tiempos de IA: retos y oportunidades para América Latina',
+    title_en: 'Educating in the age of AI: challenges and opportunities for Latin America',
+    description_es: '15:00 h (UTC−4, hora de Bolivia) · En línea por Microsoft Teams',
+    description_en: '3:00 PM (UTC−4, Bolivia time) · Online via Microsoft Teams',
+    schedule_es: '15:00 h (UTC−4, hora de Bolivia) · En línea por Microsoft Teams',
+    schedule_en: '3:00 PM (UTC−4, Bolivia time) · Online via Microsoft Teams',
+    panelists: ['Marianela Laura Quisbert', 'Karla Taboada, PhD'],
+    access_es: 'Entrada abierta y gratuita para miembros y participantes de la Red.',
+    access_en: 'Open and free admission for network members and participants.',
+    flyer: '/assets/events/panel-ia-educacion-2026-12-15.jpg',
+    flyerAlt_es:
+      'Afiche del 4.º Seminario Mensual: Educar en tiempos de IA: retos y oportunidades para América Latina, 15 de diciembre de 2026 a las 15:00 h.',
+    flyerAlt_en:
+      'Poster for the 4th Monthly Seminar: Educating in the age of AI: challenges and opportunities for Latin America, December 15, 2026 at 3:00 PM.',
+    calendar_url: SITE_CONFIG.calendarEmbedUrl,
   },
 ];

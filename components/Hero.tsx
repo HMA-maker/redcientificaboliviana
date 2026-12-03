@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { LANDING_IMAGES } from '@/lib/upstreamData';
+import { SHOW_PUBLIC_DIRECTORY } from '@/lib/content';
 import { getAssetPath } from '@/lib/assets';
-import { Sparkles, ArrowRight, Image as ImageIcon, X, ExternalLink } from 'lucide-react';
+import { Sparkles, ArrowRight, Calendar, Image as ImageIcon, X, ExternalLink } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const { language, content } = useLanguage();
@@ -54,10 +55,10 @@ export const Hero: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="#directorio"
+                href={SHOW_PUBLIC_DIRECTORY ? '#directorio' : '#actividades'}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-bold text-sm bg-ochre text-night hover:bg-warm-white transition-all shadow-md hover:shadow-lg active:scale-95"
               >
-                <span>{content.navDirectory}</span>
+                <span>{SHOW_PUBLIC_DIRECTORY ? content.navRecords : content.navActivities}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -73,6 +74,21 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center justify-center px-5 py-3.5 rounded-lg font-semibold text-sm text-pale-sage underline underline-offset-4 hover:text-ochre transition-colors"
               >
                 {content.talkCta}
+              </a>
+            </div>
+
+            <div className="mt-5">
+              <a
+                href="#eventos"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/70 border border-ochre/40 text-xs font-medium text-pale-sage hover:border-ochre hover:text-warm-white transition-colors"
+              >
+                <Calendar className="w-3.5 h-3.5 text-ochre shrink-0" />
+                <span>
+                  {language === 'es'
+                    ? 'Próximo evento · 15 dic: Educar en tiempos de IA'
+                    : 'Next event · Dec 15: Educating in the age of AI'}
+                </span>
+                <ArrowRight className="w-3 h-3 text-ochre shrink-0" />
               </a>
             </div>
           </div>

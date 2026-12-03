@@ -14,6 +14,8 @@ import {
   ExternalLink,
   Clock,
   Sparkles,
+  Users,
+  CheckCircle2,
 } from 'lucide-react';
 
 function formatEventDate(dateStr: string, lang: 'es' | 'en') {
@@ -28,10 +30,29 @@ function formatEventDate(dateStr: string, lang: 'es' | 'en') {
   };
 }
 
+function formatFullDate(dateStr: string, lang: 'es' | 'en'): string {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  if (!year || !month || !day) return dateStr;
+  const fullMonthsEs = [
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  ];
+  const fullMonthsEn = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  if (lang === 'es') {
+    return `${day} de ${fullMonthsEs[month - 1]} de ${year}`;
+  }
+  return `${fullMonthsEn[month - 1]} ${day}, ${year}`;
+}
+
 export const Activities: React.FC = () => {
   const { language, content } = useLanguage();
   const icons = [MessageSquare, Radio, Network];
   const publishedActivities = ACTIVITIES.filter((a) => a.published);
+  const featuredEvents = publishedActivities.filter((a) => Boolean(a.flyer));
+  const regularEvents = publishedActivities.filter((a) => !a.flyer);
 
   return (
     <section id="actividades" className="py-20 bg-warm-white border-b border-line">
@@ -84,8 +105,129 @@ export const Activities: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
-            {publishedActivities.map((item) => {
+          {/* Featured Events with Flyer (2-column layout) */}
+          {featuredEvents.length > 0 && (
+            <div className="space-y-6 mb-6">
+              {featuredEvents.map((item) => {
+                const d = formatEventDate(item.date, language);
+                const fullDate =
+                  language === 'es'
+                    ? item.fullDate_es || formatFullDate(item.date, 'es')
+                    : item.fullDate_en || formatFullDate(item.date, 'en');
+                const scheduleText =
+                  language === 'es'
+                    ? item.schedule_es || item.description_es
+                    : item.schedule_en || item.description_en;
+                const accessText = language === 'es' ? item.access_es : item.access_en;
+                const calendarHref = item.calendar_url || SITE_CONFIG.calendarEmbedUrl;
+
+                return (
+                  <article
+                    key={item.id}
+                    className="rounded-2xl bg-warm-white border border-line overflow-hidden shadow-xs grid md:grid-cols-[minmax(280px,380px)_1fr]"
+                  >
+                    {/* Left Column: Full Vertical Flyer */}
+                    <div className="bg-night/5 border-b md:border-b-0 md:border-r border-line flex items-center justify-center p-3 sm:p-4">
+                      <div className="w-full aspect-[4/5] flex items-center justify-center overflow-hidden rounded-xl bg-warm-white border border-line/60">
+                        <img
+                          src={getAssetPath(item.flyer)}
+                          alt={
+                            language === 'es'
+                              ? item.flyerAlt_es || item.title_es
+                              : item.flyerAlt_en || item.title_en
+                          }
+                          className="w-full h-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Right Column: Accessible Structured Details */}
+                    <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                          <div className="flex items-baseline gap-1.5 text-forest">
+                            <span className="font-serif text-4xl leading-none">{d.day}</span>
+                            <span className="text-sm font-bold uppercase">{d.month}</span>
+                            <span className="text-xs text-muted">{d.year}</span>
+                          </div>
+                          <span className="px-3 py-1 rounded-full bg-pale-sage border border-line text-[11px] font-bold text-forest">
+                            {content.activityTypes[item.type] || item.type}
+                          </span>
+                        </div>
+
+                        <p className="text-xs font-semibold uppercase tracking-wider text-forest mb-2">
+                          {fullDate}
+                        </p>
+
+                        <h4 className="font-serif text-2xl sm:text-3xl font-normal text-charcoal leading-snug mb-5">
+                          {language === 'es' ? item.title_es : item.title_en}
+                        </h4>
+
+                        <dl className="space-y-3 text-sm text-charcoal">
+                          <div className="flex items-start gap-2.5">
+                            <Clock className="w-4 h-4 text-ochre shrink-0 mt-0.5" />
+                            <div>
+                              <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                {language === 'es' ? 'Horario y modalidad' : 'Schedule & format'}
+                              </dt>
+                              <dd className="text-charcoal font-medium">{scheduleText}</dd>
+                            </div>
+                          </div>
+
+                          {item.panelists && item.panelists.length > 0 && (
+                            <div className="flex items-start gap-2.5">
+                              <Users className="w-4 h-4 text-ochre shrink-0 mt-0.5" />
+                              <div>
+                                <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                  {language === 'es' ? 'Panelistas invitadas' : 'Guest panelists'}
+                                </dt>
+                                <dd className="text-charcoal font-medium">
+                                  {item.panelists.join(' · ')}
+                                </dd>
+                              </div>
+                            </div>
+                          )}
+
+                          {accessText && (
+                            <div className="flex items-start gap-2.5">
+                              <CheckCircle2 className="w-4 h-4 text-forest shrink-0 mt-0.5" />
+                              <div>
+                                <dt className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                                  {language === 'es' ? 'Acceso' : 'Admission'}
+                                </dt>
+                                <dd className="text-muted">{accessText}</dd>
+                              </div>
+                            </div>
+                          )}
+                        </dl>
+                      </div>
+
+                      <div className="pt-4 border-t border-line flex flex-wrap items-center gap-3">
+                        <a
+                          href={calendarHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-forest text-warm-white text-xs sm:text-sm font-bold hover:bg-night transition-colors shadow-xs"
+                        >
+                          <Calendar className="w-4 h-4 text-ochre" />
+                          <span>
+                            {language === 'es'
+                              ? 'Agregar / Ver en Google Calendar'
+                              : 'Add / View in Google Calendar'}
+                          </span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          <div className={regularEvents.length > 0 ? 'grid md:grid-cols-3 gap-5' : ''}>
+            {regularEvents.map((item) => {
               const d = formatEventDate(item.date, language);
               return (
                 <article
@@ -118,22 +260,28 @@ export const Activities: React.FC = () => {
             {/* Submit Your Event Tile */}
             <a
               href="#charlas"
-              className="p-6 rounded-2xl bg-forest text-warm-white flex flex-col justify-between hover:bg-night transition-colors shadow-sm group"
+              className={`p-6 rounded-2xl bg-forest text-warm-white hover:bg-night transition-colors shadow-sm group ${
+                regularEvents.length > 0
+                  ? 'flex flex-col justify-between'
+                  : 'flex flex-col sm:flex-row sm:items-center justify-between gap-4'
+              }`}
             >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 text-ochre flex items-center justify-center mb-4">
+              <div className={regularEvents.length > 0 ? '' : 'flex items-start sm:items-center gap-4'}>
+                <div className="w-10 h-10 rounded-xl bg-white/10 text-ochre flex items-center justify-center shrink-0 mb-4 sm:mb-0">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-2xl font-normal mb-2">
-                  {language === 'es' ? 'Envía tu evento o charla' : 'Submit your event or talk'}
-                </h4>
-                <p className="text-xs sm:text-sm text-pale-sage/90 leading-relaxed">
-                  {language === 'es'
-                    ? 'Abierto a investigadores, universidades e institutos.'
-                    : 'Open to researchers, universities and institutes.'}
-                </p>
+                <div>
+                  <h4 className="font-serif text-2xl font-normal mb-1">
+                    {language === 'es' ? 'Envía tu evento o charla' : 'Submit your event or talk'}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-pale-sage/90 leading-relaxed">
+                    {language === 'es'
+                      ? 'Abierto a investigadores, universidades e institutos.'
+                      : 'Open to researchers, universities and institutes.'}
+                  </p>
+                </div>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-ochre group-hover:underline">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ochre group-hover:underline shrink-0">
                 {content.talkCta} →
               </span>
             </a>
@@ -206,7 +354,11 @@ export const Activities: React.FC = () => {
                   <Video className="w-3.5 h-3.5" />
                   <span>{content.recording}</span>
                 </span>
-                <p className="text-xs text-pale-sage/80 mb-1">{FEATURED_SEMINAR.fecha}</p>
+                {FEATURED_SEMINAR.fecha && (
+                  <p className="text-xs text-pale-sage/80 mb-1">
+                    {formatFullDate(FEATURED_SEMINAR.fecha, language)}
+                  </p>
+                )}
                 <h4 className="font-serif text-2xl font-normal text-warm-white mb-2">
                   {language === 'es' ? FEATURED_SEMINAR.title_es : FEATURED_SEMINAR.title_en}
                 </h4>
@@ -238,11 +390,11 @@ export const Activities: React.FC = () => {
                     className="rounded-xl bg-white/5 border border-white/10 overflow-hidden flex flex-col"
                   >
                     {sem.banner && (
-                      <div className="aspect-[16/10] bg-night overflow-hidden border-b border-white/10">
+                      <div className="aspect-[4/5] bg-night flex items-center justify-center p-2 overflow-hidden border-b border-white/10">
                         <img
                           src={getAssetPath(sem.banner)}
                           alt={language === 'es' ? sem.alt_es || sem.title_es : sem.alt_en || sem.title_en}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain"
                           loading="lazy"
                         />
                       </div>
@@ -250,7 +402,9 @@ export const Activities: React.FC = () => {
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>
                         {sem.fecha && (
-                          <p className="text-[11px] font-semibold text-ochre mb-1">{sem.fecha}</p>
+                          <p className="text-[11px] font-semibold text-ochre mb-1">
+                            {formatFullDate(sem.fecha, language)}
+                          </p>
                         )}
                         <h5 className="text-sm font-bold text-warm-white mb-1 leading-snug">
                           {language === 'es' ? sem.title_es : sem.title_en}
@@ -282,7 +436,7 @@ export const Activities: React.FC = () => {
           <div className="flex items-center gap-2 mb-6">
             <Sparkles className="w-4 h-4 text-brick" />
             <h3 className="font-serif text-3xl font-normal text-charcoal">
-              {language === 'es' ? 'Destacados de la red' : 'Network highlights'}
+              {language === 'es' ? 'Enlaces de interés' : 'Links of interest'}
             </h3>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
