@@ -480,13 +480,14 @@ export interface CoordinatorItem {
   roleKey: string;
   photo: string;
   objectPosition?: string;
+  headroom?: boolean;
 }
 
 export const COORDINATORS: CoordinatorItem[] = [
   { id: 'julio-chavez', name: 'Julio Chávez, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Julio_Chavez.jpg', objectPosition: '50% 50%' },
   { id: 'kenji-shoji', name: 'Kenji Shoji, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Kenji_Shoji.jpeg', objectPosition: '50% 28%' },
   { id: 'natalia-machaca', name: 'Natalia Machaca, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Machaca.jpeg', objectPosition: '50% 50%' },
-  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg', objectPosition: '70% 50%' },
+  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg', objectPosition: '70% 50%', headroom: true },
   { id: 'erna-jungstein', name: 'Erna Jungstein, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Erna_Jungstein.jpeg', objectPosition: '50% 10%' },
   { id: 'hernan-maldonado', name: 'Hernán Maldonado, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Hernan_Maldonado.jpg', objectPosition: '50% 50%' },
 ];

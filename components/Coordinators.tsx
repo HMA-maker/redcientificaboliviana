@@ -42,7 +42,7 @@ export const Coordinators: React.FC = () => {
                 key={coord.id}
                 className="p-6 rounded-2xl bg-warm-white border border-line text-center shadow-sm hover:shadow-md transition-all flex flex-col items-center"
               >
-                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-forest/20 mb-4 bg-pale-sage shadow-inner shrink-0 flex items-center justify-center">
+                <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-forest/20 mb-4 bg-pale-sage shadow-inner shrink-0 flex items-center justify-center">
                   {hasFailed ? (
                     <div
                       aria-label={coord.name}
@@ -51,16 +51,37 @@ export const Coordinators: React.FC = () => {
                       {getInitials(coord.name)}
                     </div>
                   ) : (
-                    <img
-                      src={getAssetPath(coord.photo)}
-                      alt={coord.name}
-                      className="w-full h-full object-cover"
-                      style={{ objectPosition: coord.objectPosition || '50% 50%' }}
-                      loading="lazy"
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [coord.id]: true }))
-                      }
-                    />
+                    <>
+                      {coord.headroom && (
+                        <img
+                          src={getAssetPath(coord.photo)}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-125 blur-[3px]"
+                          style={{ objectPosition: '70% 0%' }}
+                          loading="lazy"
+                        />
+                      )}
+                      <img
+                        src={getAssetPath(coord.photo)}
+                        alt={coord.name}
+                        className="relative w-full h-full object-cover"
+                        style={{
+                          objectPosition: coord.objectPosition || '50% 50%',
+                          ...(coord.headroom
+                            ? {
+                                transform: 'translateY(9%)',
+                                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 16%)',
+                                maskImage: 'linear-gradient(to bottom, transparent 0%, black 16%)',
+                              }
+                            : {}),
+                        }}
+                        loading="lazy"
+                        onError={() =>
+                          setFailedImages((prev) => ({ ...prev, [coord.id]: true }))
+                        }
+                      />
+                    </>
                   )}
                 </div>
                 <figcaption>
