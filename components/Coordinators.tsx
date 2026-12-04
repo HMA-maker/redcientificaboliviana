@@ -54,7 +54,8 @@ export const Coordinators: React.FC = () => {
                     <img
                       src={getAssetPath(coord.photo)}
                       alt={coord.name}
-                      className={`w-full h-full object-cover ${coord.objectPosition || 'object-center'}`}
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: coord.objectPosition || '50% 50%' }}
                       loading="lazy"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [coord.id]: true }))

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { SITE_CONFIG, SHOW_PUBLIC_DIRECTORY } from '@/lib/content';
+import { SITE_CONFIG, SHOW_PUBLIC_DIRECTORY, SHOW_PARTNER_INSTITUTIONS } from '@/lib/content';
 import { PARTNER_INSTITUTIONS } from '@/lib/upstreamData';
 import { UserPlus, Presentation, ExternalLink, Mail, Copy, Check } from 'lucide-react';
 
@@ -39,7 +39,7 @@ export const Contact: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 items-stretch mb-14">
+        <div className={`grid md:grid-cols-3 gap-6 items-stretch ${SHOW_PARTNER_INSTITUTIONS ? 'mb-14' : ''}`}>
           {/* Card: Unirse a la Red / Perfil oficial */}
           <div id="unete" className="p-7 sm:p-8 rounded-2xl bg-night text-warm-white flex flex-col justify-between shadow-lg">
             <div>
@@ -146,23 +146,25 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Partner Wordmarks Band */}
-        <div id="aliados" className="pt-10 border-t border-line text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted mb-6">
-            {language === 'es'
-              ? 'Instituciones bolivianas vinculadas y ecosistema académico'
-              : 'Bolivian partner institutions & academic ecosystem'}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {PARTNER_INSTITUTIONS.map((inst) => (
-              <span
-                key={inst}
-                className="px-3.5 py-1.5 rounded-lg bg-pale-sage border border-line text-xs sm:text-sm font-serif tracking-wide text-charcoal"
-              >
-                {inst}
-              </span>
-            ))}
+        {SHOW_PARTNER_INSTITUTIONS && (
+          <div id="aliados" className="pt-10 border-t border-line text-center">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted mb-6">
+              {language === 'es'
+                ? 'Instituciones bolivianas vinculadas y ecosistema académico'
+                : 'Bolivian partner institutions & academic ecosystem'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              {PARTNER_INSTITUTIONS.map((inst) => (
+                <span
+                  key={inst}
+                  className="px-3.5 py-1.5 rounded-lg bg-pale-sage border border-line text-xs sm:text-sm font-serif tracking-wide text-charcoal"
+                >
+                  {inst}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

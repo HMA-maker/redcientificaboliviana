@@ -215,6 +215,7 @@ export interface SiteContent {
 }
 
 export const SHOW_PUBLIC_DIRECTORY = false;
+export const SHOW_PARTNER_INSTITUTIONS = false;
 
 export const SITE_CONFIG = {
   contactEmail: 'contacto@redcientificaboliviana.org',
@@ -482,12 +483,12 @@ export interface CoordinatorItem {
 }
 
 export const COORDINATORS: CoordinatorItem[] = [
-  { id: 'julio-chavez', name: 'Julio Chávez, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Julio_Chavez.jpg', objectPosition: 'object-center' },
-  { id: 'kenji-shoji', name: 'Kenji Shoji, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Kenji_Shoji.jpeg', objectPosition: 'object-center' },
-  { id: 'natalia-machaca', name: 'Natalia Machaca, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Machaca.jpeg', objectPosition: 'object-center' },
-  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg', objectPosition: 'object-[56%_center]' },
-  { id: 'erna-jungstein', name: 'Erna Jungstein, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Erna_Jungstein.jpeg', objectPosition: 'object-[50%_22%]' },
-  { id: 'hernan-maldonado', name: 'Hernán Maldonado, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Hernan_Maldonado.jpg', objectPosition: 'object-center' },
+  { id: 'julio-chavez', name: 'Julio Chávez, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Julio_Chavez.jpg', objectPosition: '50% 50%' },
+  { id: 'kenji-shoji', name: 'Kenji Shoji, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Kenji_Shoji.jpeg', objectPosition: '50% 28%' },
+  { id: 'natalia-machaca', name: 'Natalia Machaca, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Machaca.jpeg', objectPosition: '50% 50%' },
+  { id: 'natalia-montellano', name: 'Natalia Montellano, PhD', roleKey: 'coordinatorRole', photo: '/assets/people/Natalia_Montellano.jpeg', objectPosition: '70% 50%' },
+  { id: 'erna-jungstein', name: 'Erna Jungstein, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Erna_Jungstein.jpeg', objectPosition: '50% 10%' },
+  { id: 'hernan-maldonado', name: 'Hernán Maldonado, MSc', roleKey: 'coordinatorRole', photo: '/assets/people/Hernan_Maldonado.jpg', objectPosition: '50% 50%' },
 ];
 
 export interface Activity {
