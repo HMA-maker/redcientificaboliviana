@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     { name: 'Natalia Machaca, PhD' },
     { name: 'Natalia Montellano, PhD' },
     { name: 'Erna Jungstein, MSc' },
+    { name: 'Hernán Maldonado, MSc' },
   ],
   creator: 'Red Científica Boliviana',
   publisher: 'Red Científica Boliviana',
@@ -83,6 +84,7 @@ const jsonLd = {
         { '@type': 'Person', name: 'Natalia Machaca, PhD' },
         { '@type': 'Person', name: 'Natalia Montellano, PhD' },
         { '@type': 'Person', name: 'Erna Jungstein, MSc' },
+        { '@type': 'Person', name: 'Hernán Maldonado, MSc' },
       ],
     },
     {
