@@ -208,7 +208,7 @@ export interface SeminarArchiveItem {
 }
 
 export const FEATURED_SEMINAR: SeminarArchiveItem = {
-  fecha: '2026-06-28',
+  fecha: '',
   title_es: 'Seminario mensual · RCB meeting',
   title_en: 'Monthly seminar · RCB meeting',
   ponente: 'Red Científica Boliviana',
@@ -232,7 +232,7 @@ export const PAST_SEMINARS: SeminarArchiveItem[] = [
     alt_en: 'Poster for the OWSD seminar: empowering women in science',
   },
   {
-    fecha: '',
+    fecha: '2026-10-08',
     title_es: 'Transición energética y universidad en Bolivia',
     title_en: 'Energy transition and the university in Bolivia',
     subtitle_es:
@@ -308,8 +308,8 @@ export interface StatuteArticle {
     phase: string;
     title_es: string;
     title_en: string;
-    period_es: string;
-    period_en: string;
+    period_es?: string;
+    period_en?: string;
     desc_es: string;
     desc_en: string;
   }[];
@@ -460,8 +460,6 @@ export const STATUTES_ARTICLES: StatuteArticle[] = [
         phase: '1',
         title_es: 'Conformación y protocolización',
         title_en: 'Setting up and formalising rules',
-        period_es: 'Meses 1 a 3',
-        period_en: 'Months 1–3',
         desc_es: 'Estatutos, coordinador general, comité directivo, reglamento interno y comisiones temáticas.',
         desc_en: 'Statutes, general coordinator, steering committee, internal rules and thematic commissions.',
       },
@@ -469,8 +467,6 @@ export const STATUTES_ARTICLES: StatuteArticle[] = [
         phase: '2',
         title_es: 'Formalización y legalización',
         title_en: 'Formalisation and legal set-up',
-        period_es: 'Meses 4 a 6',
-        period_en: 'Months 4–6',
         desc_es: 'Mecanismo legal y financiero, tesorería y formato de proyectos.',
         desc_en: 'Legal and financial mechanism, treasury and project format.',
       },
@@ -478,8 +474,6 @@ export const STATUTES_ARTICLES: StatuteArticle[] = [
         phase: '3',
         title_es: 'Fortalecimiento y consolidación',
         title_en: 'Strengthening and consolidation',
-        period_es: 'Meses 7 a 12',
-        period_en: 'Months 7–12',
         desc_es: 'Lanzamiento, seminarios, propuestas conjuntas, difusión y mentoría.',
         desc_en: 'Launch, seminars, joint proposals, communication and mentoring.',
       },
@@ -487,8 +481,6 @@ export const STATUTES_ARTICLES: StatuteArticle[] = [
         phase: '3b',
         title_es: 'Operación continua y expansión',
         title_en: 'Ongoing operation and growth',
-        period_es: 'A partir del mes 12',
-        period_en: 'From month 12',
         desc_es: 'La red funciona de forma estable y crece.',
         desc_en: 'The network runs steadily and grows.',
       },

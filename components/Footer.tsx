@@ -2,9 +2,10 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { SITE_CONFIG, SHOW_PUBLIC_DIRECTORY } from '@/lib/content';
 
 export const Footer: React.FC = () => {
-  const { content } = useLanguage();
+  const { language, content } = useLanguage();
 
   return (
     <footer className="py-12 bg-night text-pale-sage text-sm">
@@ -30,9 +31,12 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               <li><a href="#inicio" className="hover:text-ochre transition-colors">{content.navHome}</a></li>
               <li><a href="#red" className="hover:text-ochre transition-colors">{content.navAbout}</a></li>
-              <li><a href="#estatutos" className="hover:text-ochre transition-colors">Estatutos</a></li>
+              <li><a href="#estatutos" className="hover:text-ochre transition-colors">{language === 'es' ? 'Estatutos' : 'Statutes'}</a></li>
+              <li><a href="#coordinacion" className="hover:text-ochre transition-colors">{content.navDirectory}</a></li>
               <li><a href="#actividades" className="hover:text-ochre transition-colors">{content.navActivities}</a></li>
-              <li><a href="#directorio" className="hover:text-ochre transition-colors">{content.navDirectory}</a></li>
+              {SHOW_PUBLIC_DIRECTORY && (
+                <li><a href="#directorio" className="hover:text-ochre transition-colors">{content.navRecords}</a></li>
+              )}
             </ul>
           </div>
 
@@ -43,7 +47,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs">
               <li><a href="#contacto" className="hover:text-ochre transition-colors">{content.navContact}</a></li>
               <li><a href="#charlas" className="hover:text-ochre transition-colors">{content.talkCta}</a></li>
-              <li><a href={`mailto:${content.metaDescription ? 'contacto@redcientificaboliviana.org' : ''}`} className="hover:text-ochre transition-colors">Email</a></li>
+              <li><a href={`mailto:${SITE_CONFIG.contactEmail}`} className="hover:text-ochre transition-colors">Email</a></li>
             </ul>
           </div>
         </div>
@@ -52,7 +56,7 @@ export const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} Red Científica Boliviana. {content.footerRights}</p>
           <div className="flex items-center gap-4">
             <span className="text-[11px] px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-ochre">
-              Bolivia y la diáspora
+              {language === 'es' ? 'Bolivia y la diáspora' : 'Bolivia and the diaspora'}
             </span>
           </div>
         </div>

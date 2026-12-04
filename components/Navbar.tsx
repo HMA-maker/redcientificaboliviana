@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
+import { SHOW_PUBLIC_DIRECTORY } from '@/lib/content';
 import { Menu, X, LogIn, User, LogOut } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -14,8 +15,9 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { href: '#inicio', label: content.navHome },
     { href: '#red', label: content.navAbout },
+    { href: '#coordinacion', label: content.navDirectory },
     { href: '#actividades', label: content.navActivities },
-    { href: '#directorio', label: content.navDirectory },
+    ...(SHOW_PUBLIC_DIRECTORY ? [{ href: '#directorio', label: content.navRecords }] : []),
     { href: '#contacto', label: content.navContact },
   ];
 

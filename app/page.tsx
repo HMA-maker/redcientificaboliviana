@@ -7,6 +7,7 @@ import { Directory } from '@/components/Directory';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { BackToTop } from '@/components/BackToTop';
+import { SHOW_PUBLIC_DIRECTORY } from '@/lib/content';
 
 export default function HomePage() {
   return (
@@ -17,7 +18,7 @@ export default function HomePage() {
         <About />
         <Coordinators />
         <Activities />
-        <Directory />
+        {SHOW_PUBLIC_DIRECTORY && <Directory />}
         <Contact />
       </main>
       <Footer />
