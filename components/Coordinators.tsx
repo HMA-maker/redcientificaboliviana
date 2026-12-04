@@ -57,8 +57,8 @@ export const Coordinators: React.FC = () => {
                           src={getAssetPath(coord.photo)}
                           alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover scale-125 blur-[3px]"
-                          style={{ objectPosition: '70% 0%' }}
+                          className="absolute inset-0 w-full h-full object-cover blur-[1px]"
+                          style={{ objectPosition: coord.objectPosition || '70% 50%' }}
                           loading="lazy"
                         />
                       )}
@@ -70,9 +70,9 @@ export const Coordinators: React.FC = () => {
                           objectPosition: coord.objectPosition || '50% 50%',
                           ...(coord.headroom
                             ? {
-                                transform: 'translateY(9%)',
-                                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 16%)',
-                                maskImage: 'linear-gradient(to bottom, transparent 0%, black 16%)',
+                                transform: 'translateY(3%)',
+                                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%)',
+                                maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%)',
                               }
                             : {}),
                         }}
