@@ -36,10 +36,15 @@ jobs:
       - name: Build static export
         env:
           GITHUB_PAGES: 'true'
+          CUSTOM_DOMAIN: ${{ github.repository == 'Julio-Chavez/redcientificaboliviana' && 'true' || 'false' }}
         run: npm run build
 
-      - name: Add .nojekyll to prevent Jekyll from skipping _next directory
-        run: touch ./out/.nojekyll
+      - name: Add .nojekyll and CNAME for custom domain
+        run: |
+          touch ./out/.nojekyll
+          if [ "${{ github.repository }}" = "Julio-Chavez/redcientificaboliviana" ]; then
+            echo "redcientificaboliviana.org" > ./out/CNAME
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

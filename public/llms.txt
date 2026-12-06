@@ -3,14 +3,11 @@
 > Plataforma abierta y colaborativa para conectar a investigadores, científicos e instituciones de Bolivia y el mundo, impulsando la divulgación del conocimiento y la cooperación académica.
 
 ## Secciones y Recursos Principales
-- **Inicio**: Misión, objetivos y red de apoyo a la investigación boliviana.
-- **La Red**: Equipo coordinador y miembros fundadores (Julio Chávez, Kenji Shoji, Natalia Machaca, Natalia Montellano, Erna Jungstein).
-- **Actividades**: Ciclo de charlas científicas, seminarios y conferencias académicas virtuales.
-- **Directorio de Investigadores**: Catálogo dinámico de científicos bolivianos con perfiles verificados, ORCID, Google Scholar, disciplinas y áreas de especialidad.
-- **Directorio Institucional**: Universidades públicas y privadas, laboratorios especializados y centros de investigación asociados en Bolivia.
-- **Formularios Oficiales**: Convocatoria para proponer charlas y vinculación con la comunidad científica.
+- **La Red y Estatutos**: Misión, objetivos, marco institucional y equipo coordinador/fundador (Julio Chávez, Kenji Shoji, Natalia Machaca, Natalia Montellano, Erna Jungstein y Hernán Maldonado).
+- **Actividades y Seminarios**: Próximos eventos, calendario en vivo, archivo audiovisual de seminarios mensuales y enlaces de interés.
+- **Contacto y Participación**: Propuesta de charlas académicas y contacto directo con la coordinación.
 
 ## Contacto y Canales Oficiales
 - **Sitio Web Oficial**: https://redcientificaboliviana.org
 - **Correo de Coordinación**: contacto@redcientificaboliviana.org
-- **Código y Repositorio**: https://github.com/redcientificaboliviana
+- **Código y Repositorio**: https://github.com/Julio-Chavez/redcientificaboliviana
